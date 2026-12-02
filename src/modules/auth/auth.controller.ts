@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { AuthService } from './auth.service';
+import { SignInDto } from './dto/sign-in.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -13,11 +14,14 @@ export class AuthController {
 
     @Post('signin')
     async signin(
-        @Body('username') username: string,
-        @Body('password') password: string,
+        @Body() signInDto: SignInDto,
         @Res({ passthrough: true }) res: Response,
     ) {
-        return this.authService.signin(username, password, res);
+        return this.authService.signin(
+            signInDto.username,
+            signInDto.password,
+            res,
+        );
     }
 
     @Post('refresh')
@@ -29,9 +33,7 @@ export class AuthController {
     }
 
     @Post('signout')
-    async signOut(
-        @Res({ passthrough: true }) res: Response,
-    ) {
+    async signOut(@Res({ passthrough: true }) res: Response) {
         return this.authService.signOut(res);
     }
 }

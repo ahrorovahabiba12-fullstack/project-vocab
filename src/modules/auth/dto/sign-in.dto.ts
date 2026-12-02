@@ -1,11 +1,11 @@
-import { IsNotEmpty, IsPhoneNumber, IsString } from 'class-validator';
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class SignInDto {
-    @IsString()
-    @IsNotEmpty()
-    username!: string;
+  @IsString()
+  @IsNotEmpty()
+  username!: string;
 
-    @IsPhoneNumber('UZ')
-    @IsNotEmpty()
-    phoneNumber!: string;
+  @IsString()
+  @IsNotEmpty()
+  password!: string;
 }
